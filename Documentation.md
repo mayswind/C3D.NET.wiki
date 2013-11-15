@@ -5,12 +5,12 @@
 <pre>C3DFile file = C3DFile.LoadFromStream(stream);</pre>
 <h3><strong>Read file header&nbsp;property:</strong></h3>
 <p>you can read property from file header:</p>
-<pre>Int16 firstFrameIndex = file.Header.FirstFrameIndex;</pre>
+<pre>UInt16 firstFrameIndex = file.Header.FirstFrameIndex;</pre>
 <p>and the events in the header:</p>
 <pre>C3DHeaderEvent[] events = file.Header.GetAllHeaderEvents();</pre>
 <h3><strong>Read parameter:</strong></h3>
 <p>you can read parameter by "GROUPNAME:PARAMETERNAME":</p>
-<pre>Int16 pointCount = file.Parameters["POINT:USED"].GetData&lt;Int16&gt;();</pre>
+<pre>UInt16 pointCount = file.Parameters["POINT:USED"].GetData&lt;UInt16&gt;();</pre>
 <p>the type supports Byte, Char, Int16,&nbsp;<strong>UInt16(only v0.3+)</strong>, Single, String and their arrays</p>
 <p>or you can split names like this:</p>
 <pre>String[] pointLabels = file.Parameters["POINT", "LABEL"].GetData&lt;String[]&gt;();</pre>
@@ -19,13 +19,13 @@
 <p>or you can use a non-generic method:</p>
 <pre>Object scale = file.Parameters["POINT", "SCALE"].GetData();</pre>
 <h3><strong>Read all 3D points:</strong></h3>
-<pre>Int16 firstFrameIndex = file.Header.FirstFrameIndex;
-Int16 pointCount = file.Parameters["POINT:USED"].GetData&lt;Int16&gt;();
+<pre>UInt16 firstFrameIndex = file.Header.FirstFrameIndex;
+UInt16 pointCount = file.Parameters["POINT:USED"].GetData&lt;UInt16&gt;();
 
-for (Int16 i = 0; i &lt; file.AllFrames.Count; i++)
+for (Int32 i = 0; i &lt; file.AllFrames.Count; i++)
 {
     //you can also use file.AllFrames[i].Point3Ds.Length
-    for (Int16 j = 0; j &lt; pointCount; j++)
+    for (Int32 j = 0; j &lt; pointCount; j++)
     {
         Console.WriteLine("Frame {0} : X = {1}, Y = {2}, Z = {3}",
             firstFrameIndex + i,
@@ -43,16 +43,16 @@ for (Int16 i = 0; i &lt; file.AllFrames.Count; i++)
 </pre>
 <h3><strong>Read all analog points:</strong></h3>
 <pre>Single frameRate = file.Parameters["POINT", "RATE"].GetData&lt;Single&gt;();
-Int16 analogChannelCount = file.Parameters["ANALOG", "USED"].GetData&lt;Int16&gt;();
-Int16 analogSamplesPerFrame = (Int16)(file.Parameters["ANALOG", "RATE"].GetData&lt;Int16&gt;() / frameRate);
+UInt16 analogChannelCount = file.Parameters["ANALOG", "USED"].GetData&lt;UInt16&gt;();
+UInt16 analogSamplesPerFrame = (UInt16)(file.Parameters["ANALOG", "RATE"].GetData&lt;UInt16&gt;() / frameRate);
 
-for (Int16 i = 0; i &lt; file.AllFrames.Count; i++)
+for (Int32 i = 0; i &lt; file.AllFrames.Count; i++)
 {
     //you can also use file.AllFrames[i].AnalogSamples.Length
-    for (Int16 j = 0; j &lt; analogChannelCount; j++)
+    for (Int32 j = 0; j &lt; analogChannelCount; j++)
     {
         //you can also use file.AllFrames[i].AnalogSamples[j].SampleCount
-        for (Int16 k = 0; k &lt; analogSamplesPerFrame; k++)
+        for (Int32 k = 0; k &lt; analogSamplesPerFrame; k++)
         {
             Console.WriteLine("Frame {0}, Sample {1} : {2}",
                 firstFrameIndex + i, j + 1,
@@ -92,9 +92,9 @@ file.SaveTo("FILE PATH");
 <p>you can add group by group id, group name and description:</p>
 <pre>file.Parameters.AddGroup(1, "POINT", "");</pre>
 <p>and then you can add parameter to a group using group id,&nbsp;<br /> you can set parameter name, description and data in one line:</p>
-<pre>file.Parameters[1].Add("USED", "").SetData&lt;Int16&gt;(5);</pre>
+<pre>file.Parameters[1].Add("USED", "").SetData&lt;UInt16&gt;(5);</pre>
 <p><strong>or like this(only v0.2+):</strong></p>
-<pre>file.Parameters.SetParameter&lt;Int16&gt;("POINT", "USED", 5);</pre>
+<pre>file.Parameters.SetParameter&lt;UInt16&gt;("POINT", "USED", 5);</pre>
 <h3><strong>Add Frame:</strong></h3>
 <pre>//you can add 3D point like this
 file.AllFrames.Add(new C3DFrame(new C3DPoint3DData[] {
