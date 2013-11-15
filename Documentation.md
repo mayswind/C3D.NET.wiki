@@ -1,41 +1,23 @@
 <h3><strong>Load a C3D file:</strong></h3>
-<p>you can load file from path</p>
+<p>you can load file from path:</p>
 <pre>C3DFile file = C3DFile.LoadFromFile("FILE PATH");</pre>
-<p>or from a stream</p>
+<p>or from a stream:</p>
 <pre>C3DFile file = C3DFile.LoadFromStream(stream);</pre>
-<h3><strong>If you like read file per frame, you can use C3DReader:</strong></h3>
-<pre>using (FileStream fs = new FileStream("FILE PATH", FileMode.Open, FileAccess.Read))
-{
-    C3DReader reader = new C3DReader(fs);
-    C3DParameterDictionary dictionary = reader.ReadParameters();
-
-    while (true)
-    {
-        C3DFrame frame = reader.ReadNextFrame(dictionary);
-
-        if (frame == null)
-        {
-            break;
-        }
-
-        //do something
-    }
-}
-</pre>
 <h3><strong>Read file header&nbsp;property:</strong></h3>
-<p>you can read property from file header</p>
+<p>you can read property from file header:</p>
 <pre>Int16 firstFrameIndex = file.Header.FirstFrameIndex;</pre>
-<p>and the events</p>
+<p>and the events in the header:</p>
 <pre>C3DHeaderEvent[] events = file.Header.GetAllHeaderEvents();</pre>
 <h3><strong>Read parameter:</strong></h3>
-<p>you can read parameter by "GROUPNAME:PARAMETERNAME"<br /> the type supports Byte, Char, Int16, <strong>UInt16(only v0.3+)</strong>, Single, String and their arrays</p>
+<p>you can read parameter by "GROUPNAME:PARAMETERNAME":</p>
 <pre>Int16 pointCount = file.Parameters["POINT:USED"].GetData&lt;Int16&gt;();</pre>
-<p>or you can split names like this</p>
+<p>the type supports Byte, Char, Int16,&nbsp;<strong>UInt16(only v0.3+)</strong>, Single, String and their arrays</p>
+<p>or you can split names like this:</p>
 <pre>String[] pointLabels = file.Parameters["POINT", "LABEL"].GetData&lt;String[]&gt;();</pre>
-<p><strong>or like this(only v0.2+)</strong></p>
+<p><strong>or like this(only v0.2+), this method would not thorw any exceptions when parameter does not exist:&nbsp;</strong></p>
 <pre>String[] pointLabels = file.Parameters.GetParameterData&lt;String[]&gt;("POINT", "LABEL");</pre>
-<p>or you can use a non-generic method</p>
-<pre>var scale = file.Parameters["POINT", "SCALE"].GetData();</pre>
+<p>or you can use a non-generic method:</p>
+<pre>Object scale = file.Parameters["POINT", "SCALE"].GetData();</pre>
 <h3><strong>Read all 3D points:</strong></h3>
 <pre>Int16 firstFrameIndex = file.Header.FirstFrameIndex;
 Int16 pointCount = file.Parameters["POINT:USED"].GetData&lt;Int16&gt;();
@@ -83,16 +65,35 @@ for (Int16 i = 0; i &lt; file.AllFrames.Count; i++)
     }
 }
 </pre>
+<h3><strong>If you like read file per frame, you can use C3DReader:</strong></h3>
+<pre>using (FileStream fs = new FileStream("FILE PATH", FileMode.Open, FileAccess.Read))
+{
+    C3DReader reader = new C3DReader(fs);
+    C3DParameterDictionary dictionary = reader.ReadParameters();<br />    C3DParameterCache paramCache = C3DParameterCache.CreateCache(dictionary);
+
+    while (true)
+    {
+        C3DFrame frame = reader.ReadNextFrame(paramCache);
+
+        if (frame == null)
+        {
+            break;
+        }
+
+        //TODO
+    }
+}
+</pre>
 <h3><strong>Create a new C3D file:</strong></h3>
 <pre>C3DFile file = C3DFile.Create();
 file.SaveTo("FILE PATH");
 </pre>
 <h3><strong>Add parameter:</strong></h3>
-<p>you can add group by group id, group name and description</p>
+<p>you can add group by group id, group name and description:</p>
 <pre>file.Parameters.AddGroup(1, "POINT", "");</pre>
-<p>and then you can add parameter to a group using group id<br /> you can set parameter name, description and data in one line</p>
+<p>and then you can add parameter to a group using group id,&nbsp;<br /> you can set parameter name, description and data in one line:</p>
 <pre>file.Parameters[1].Add("USED", "").SetData&lt;Int16&gt;(5);</pre>
-<p><strong>or like this(only v0.2+)</strong></p>
+<p><strong>or like this(only v0.2+):</strong></p>
 <pre>file.Parameters.SetParameter&lt;Int16&gt;("POINT", "USED", 5);</pre>
 <h3><strong>Add Frame:</strong></h3>
 <pre>//you can add 3D point like this
