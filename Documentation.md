@@ -14,7 +14,7 @@
 <p>the type supports Byte, Char, Int16,&nbsp;<strong>UInt16(only v0.3+)</strong>, Single, String and their arrays</p>
 <p>or you can split names like this:</p>
 <pre>String[] pointLabels = file.Parameters["POINT", "LABEL"].GetData&lt;String[]&gt;();</pre>
-<p><strong>or like this(only v0.2+), this method would not thorw any exceptions when parameter does not exist:&nbsp;</strong></p>
+<p><strong>or like this(only v0.2+), this method would not throw any exceptions when parameter does not exist:&nbsp;</strong></p>
 <pre>String[] pointLabels = file.Parameters.GetParameterData&lt;String[]&gt;("POINT", "LABEL");</pre>
 <p>or you can use a non-generic method:</p>
 <pre>Object scale = file.Parameters["POINT", "SCALE"].GetData();</pre>
