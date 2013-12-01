@@ -90,7 +90,7 @@ file.SaveTo("FILE PATH");
 </pre>
 <h3><strong>Add parameter:</strong></h3>
 <p>you can add group by group id, group name and description:</p>
-<pre>file.Parameters.AddGroup(1, "POINT", "");</pre>
+<pre>file.Parameters.SetGroup(1, "POINT", "");</pre>
 <p>and then you can add parameter to a group using group id,&nbsp;<br /> you can set parameter name, description and data in one line:</p>
 <pre>file.Parameters[1].Add("USED", "").SetData&lt;UInt16&gt;(5);</pre>
 <p><strong>or like this(only v0.2+):</strong></p>
