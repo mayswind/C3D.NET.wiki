@@ -137,4 +137,4 @@ or like this (only v0.2+):
         new C3DPoint3DData() { X = x, Y = y, Z = z, Residual = residual, CameraMask = cameraMask},
         new C3DPoint3DData() { X = x, Y = y, Z = z, Residual = residual, CameraMask = cameraMask},
         new C3DPoint3DData() { X = x, Y = y, Z = z, Residual = residual, CameraMask = cameraMask},
-        new C3DPoint3DData() { X = x, Y = y, Z = z, Residual = residual, CameraMask = cameraMask}}));
+        new C3DPoint3DData() { X = x, Y = y, Z = z, Residual = residual, CameraMask = cameraMask} }));
